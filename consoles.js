@@ -1,6 +1,6 @@
 // Cole abaixo o link base do seu bucket no Supabase (sem a barra no final)
 // Exemplo: "https://supabase.co"
-const SUPABASE_ISOS_URL = "https://oojqdqrhydsipmjbwvfe.supabase.co/storage/v1/object/public/isos/kof10th.zip";
+const SUPABASE_ISOS_URL = "https://oojqdqrhydsipmjbwvfe.supabase.co/storage/v1/object/public/isos";
 
 const CONSOLES_DATA = [
   {
