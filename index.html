@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Infantaria BR Games - Portal web de emulação retrô rodando via WebAssembly diretamente no navegador.">
+  <title>Infantaria BR Games | WebAssembly Emulator Hub</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="img/logo.png" alt="Infantaria BR Games" class="brand-logo">
+        <div class="brand-text">
+          <h1>Infantaria BR Games</h1>
+          <span class="badge">WebAssembly Engine</span>
+        </div>
+      </a>
+      <div class="nav-actions" style="display: flex; gap: 10px; align-items: center;">
+        <button class="btn-outline" onclick="abrirModalSugestao()">
+          ➕ Sugerir Jogo
+        </button>
+        <button id="btn-favoritos" class="btn-outline" onclick="alternarFiltroFavoritos()">
+          ★ Favoritos (<span id="fav-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- BARRA DE STATUS -->
+    <div class="status-banner">
+      <span id="status-texto">Selecione uma plataforma abaixo para ver os jogos disponíveis ou carregar sua ROM/ISO.</span>
+      <span class="tech-tag">Zero Ads • Client-Side</span>
+    </div>
+
+    <!-- 1. ÁREA DO CATÁLOGO DE CONSOLES -->
+    <section id="menu-area">
+      <div class="controls-bar">
+        <div class="search-wrapper">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" id="busca" placeholder="Buscar por console, fabricante ou extensão (ex: .iso, Sega, PS1)..." onkeyup="aplicarFiltros()">
+        </div>
+
+        <div class="filter-pills" id="fabricantes-filtro">
+          <button class="pill active" onclick="filtrarFabricante('Todos', this)">Todos</button>
+          <button class="pill" onclick="filtrarFabricante('Sony', this)">Sony</button>
+          <button class="pill" onclick="filtrarFabricante('SEGA', this)">SEGA</button>
+          <button class="pill" onclick="filtrarFabricante('Nintendo', this)">Nintendo</button>
+          <button class="pill" onclick="filtrarFabricante('Outros', this)">Arcade & 3DO</button>
+        </div>
+      </div>
+
+      <div id="grid-consoles" class="console-grid"></div>
+    </section>
+
+    <!-- 2. ÁREA DE SELEÇÃO DE JOGOS DO CONSOLE -->
+    <section id="games-area" class="hidden">
+      <div class="player-toolbar">
+        <button class="btn-back" onclick="voltarParaConsoles()">⬅ Voltar para Plataformas</button>
+        <div class="player-info">
+          <strong id="games-console-titulo">Console</strong>
+          <small id="games-console-ext">Formatos suportados</small>
+        </div>
+      </div>
+
+      <div id="lista-jogos" class="games-list"></div>
+    </section>
+
+    <!-- 3. ÁREA DO EMULADOR -->
+    <section id="player-area" class="hidden">
+      <div class="player-toolbar">
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <button class="btn-back" onclick="voltarMenu()">⬅ Voltar ao Catálogo</button>
+          <button class="btn-outline" onclick="abrirAjudaControles()">🎮 Configurar Controles</button>
+        </div>
+        <div class="player-info">
+          <strong id="console-atual">Console</strong>
+          <small id="extensoes-atual">Formatos suportados</small>
+        </div>
+      </div>
+
+      <!-- Painel explicativo rápido -->
+      <div id="painel-controles" class="status-banner hidden" style="margin-bottom: 0;">
+        <div>
+          <strong>Como personalizar seus botões (Teclado, Touch ou Gamepad):</strong>
+          <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 4px;">
+            1. Passe o mouse na parte inferior da tela do jogo (ou toque na tela no celular) para abrir a barra do emulador.<br>
+            2. Clique no ícone de <strong>Controle (🎮)</strong>, selecione o botão desejado e aperte a nova tecla ou botão no gamepad.<br>
+            <em>Padrão atual: Movimentação (W, A, S, D) | A/B (P / O) | X/Y (Ç / L) | Start (Enter) | Select (V).</em>
+          </p>
+        </div>
+        <button class="btn-outline" onclick="abrirAjudaControles()">Fechar ✕</button>
+      </div>
+
+      <div id="game-wrapper">
+        <div id="game"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE SUGESTÃO DE JOGOS -->
+  <div id="modal-sugestao" class="modal-overlay hidden" onclick="fecharModalSugestao()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>📩 Sugerir Novo Jogo</h3>
+        <button class="btn-close-modal" onclick="fecharModalSugestao()">✕</button>
+      </div>
+      <p class="modal-desc">Quer ver algum clássico no catálogo do <strong>Infantaria BR Games</strong>? Envie sua sugestão abaixo:</p>
+      
+      <form id="form-sugestao" onsubmit="enviarSugestao(event)">
+        <label for="sug-nome">Nome do Jogo *</label>
+        <input type="text" id="sug-nome" placeholder="Ex: Metal Slug X, Crash Bandicoot..." required>
+
+        <label for="sug-console">Console / Plataforma *</label>
+        <select id="sug-console" required>
+          <option value="">Selecione o console...</option>
+          <option value="PlayStation (PS1)">PlayStation (PS1)</option>
+          <option value="Super Nintendo (SNES)">Super Nintendo (SNES)</option>
+          <option value="Nintendo 64 (N64)">Nintendo 64 (N64)</option>
+          <option value="Nintendo (NES)">Nintendo (NES)</option>
+          <option value="Mega Drive">SEGA Mega Drive</option>
+          <option value="SEGA Saturn">SEGA Saturn</option>
+          <option value="SEGA CD">SEGA CD</option>
+          <option value="Master System / Game Gear">Master System / Game Gear</option>
+          <option value="3DO">3DO</option>
+          <option value="Arcade / Fliperama">Arcade / Fliperama</option>
+        </select>
+
+        <label for="sug-obs">Observação ou Link de Referência (Opcional)</label>
+        <textarea id="sug-obs" rows="3" placeholder="Ex: Versão dublada em PT-BR, hack específico, etc."></textarea>
+
+        <button type="submit" id="btn-enviar-sugestao" class="btn-back" style="width: 100%; margin-top: 10px;">
+          🚀 Enviar Sugestão
+        </button>
+      </form>
+      <p id="sugestao-feedback" class="hidden" style="margin-top: 12px; text-align: center; font-weight: 600;"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Infantaria BR Games • Desenvolvido com HTML5, CSS3, JavaScript Modular e EmulatorJS (WebAssembly).</p>
+    <p class="legal">Aviso: O repositório público hospeda apenas títulos Homebrew/Domínio Público ou permite carregar arquivos locais do usuário.</p>
+  </footer>
+
+  <script src="consoles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
