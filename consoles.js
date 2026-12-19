@@ -1,3 +1,7 @@
+// Cole abaixo o link base do seu bucket no Supabase (sem a barra no final)
+// Exemplo: "https://supabase.co"
+const SUPABASE_ISOS_URL = "https://oojqdqrhydsipmjbwvfe.supabase.co/storage/v1/object/public/isos/kof10th.zip";
+
 const CONSOLES_DATA = [
   {
     id: "ps1",
@@ -122,7 +126,7 @@ const CONSOLES_DATA = [
       {
         titulo: "Legend of Zelda, The - Ocarina of Time (USA)",
         genero: "Ação / Aventura",
-        arquivo: "Iso/n64/zelda_oot.z64"
+        arquivo: `${SUPABASE_ISOS_URL}/zelda_oot.z64`
       },
       {
         titulo: "Super Mario 64 (USA)",
@@ -161,24 +165,24 @@ const CONSOLES_DATA = [
       {
         titulo: "The King of Fighters '97 (NGM-2320)",
         genero: "Luta / Arcade",
-        arquivo: "Iso/arcade/kof97.zip"
+        arquivo: `${SUPABASE_ISOS_URL}/kof97.zip`
       },
       {
         titulo: "The King of Fighters '98 - The Slugfest (NGM-2420)",
         genero: "Luta / Arcade",
-        arquivo: "Iso/arcade/kof98.zip",
+        arquivo: `${SUPABASE_ISOS_URL}/kof98.zip`,
         capa: "img/capas/kof98.png"
       },
       {
         titulo: "The King of Fighters 2002 (NGM-2650)",
         genero: "Luta / Arcade",
-        arquivo: "Iso/arcade/kof2002.zip",
+        arquivo: `${SUPABASE_ISOS_URL}/kof2002.zip`,
         capa: "img/capas/kof2002.png"
       },
       {
         titulo: "The King of Fighters 10th Anniversary",
         genero: "Luta / Arcade",
-        arquivo: "Iso/arcade/kof10th.zip",
+        arquivo: `${SUPABASE_ISOS_URL}/kof10th.zip`,
         capa: "img/capas/kof10th.png"
       },
       {
@@ -187,7 +191,6 @@ const CONSOLES_DATA = [
         arquivo: "Iso/arcade/dino.zip",
         capa: "img/capas/dino.jpg"
       }
-
     ]
   }
 ];
