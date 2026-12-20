@@ -406,7 +406,7 @@ body {
   text-transform: uppercase !important;
 }
 
-/* Responsividade e Touch para Celular */
+/* Responsividade, Touch e Correção de Tela Cheia no Celular */
 @media (max-width: 768px) {
   .navbar {
     padding: 10px 14px;
@@ -421,10 +421,21 @@ body {
   }
 
   #game-wrapper {
-    height: 65vh;
+    height: 65dvh;
     min-height: 360px;
     max-height: 500px;
     touch-action: none;
+  }
+
+  /* Evita corte na barra inferior e nos controles touch em tela cheia */
+  #game-wrapper:fullscreen,
+  #game-wrapper:-webkit-full-screen,
+  #game:fullscreen,
+  #game:-webkit-full-screen {
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   .game-row {

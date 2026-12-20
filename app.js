@@ -206,6 +206,12 @@ function iniciarEmulador(consoleItem, urlDoJogo = null, tituloJogo = null) {
   window.EJS_language = "pt-BR";
   window.EJS_startOnLoaded = true;
 
+  // Desativa filtros pesados por padrão para melhorar o FPS em celulares mais simples
+  window.EJS_defaultOptions = {
+    "shader": "disabled",
+    "save-state-location": "browser"
+  };
+
   if (urlDoJogo) {
     window.EJS_gameUrl = encodeURI(urlDoJogo);
     window.EJS_gameName = urlDoJogo.split("/").pop();
@@ -306,7 +312,6 @@ async function enviarSugestao(event) {
   btn.innerText = "Enviando...";
 
   try {
-    // Substitua SEU_ID_FORMSPREE pelo ID gratuito gerado em formspree.io
     const endpoint = ["https://", "formspree.io", "/f/xdezlvbr"].join("");
     const resp = await fetch(endpoint, {
       method: "POST",
@@ -320,11 +325,11 @@ async function enviarSugestao(event) {
       document.getElementById("form-sugestao").reset();
       setTimeout(fecharModalSugestao, 2000);
     } else {
-      throw new Error("Configure o ID do Formspree para receber por e-mail.");
+      throw new Error("Erro no envio.");
     }
   } catch (erro) {
     feedback.style.color = "#fbbf24";
-    feedback.innerText = "⚠️ Modo demonstração: configure seu ID gratuito no Formspree para receber no e-mail.";
+    feedback.innerText = "⚠️ Não foi possível enviar agora. Tente novamente em instantes.";
   } finally {
     feedback.classList.remove("hidden");
     btn.disabled = false;
