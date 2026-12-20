@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="Infantaria BR Games - Portal web de emulação retrô rodando via WebAssembly diretamente no navegador.">
   <title>Infantaria BR Games | WebAssembly Emulator Hub</title>
   <link rel="icon" type="image/png" href="img/logo.png">
@@ -69,13 +69,13 @@
 
       <div id="lista-jogos" class="games-list"></div>
     </section>
-
     <!-- 3. ÁREA DO EMULADOR -->
     <section id="player-area" class="hidden">
       <div class="player-toolbar">
         <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
           <button class="btn-back" onclick="voltarMenu()">⬅ Voltar ao Catálogo</button>
           <button class="btn-outline" onclick="abrirAjudaControles()">🎮 Configurar Controles</button>
+          <button class="btn-outline" onclick="alternarTelaCheiaNativa()">⛶ Tela Cheia</button>
         </div>
         <div class="player-info">
           <strong id="console-atual">Console</strong>

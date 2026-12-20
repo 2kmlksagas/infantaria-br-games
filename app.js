@@ -206,7 +206,6 @@ function iniciarEmulador(consoleItem, urlDoJogo = null, tituloJogo = null) {
   window.EJS_language = "pt-BR";
   window.EJS_startOnLoaded = true;
 
-  // Otimiza desempenho 3D (N64) usando renderizador leve Rice e resolução nativa no celular
   window.EJS_defaultOptions = {
     "shader": "disabled",
     "save-state-location": "browser",
@@ -289,6 +288,62 @@ function iniciarEmulador(consoleItem, urlDoJogo = null, tituloJogo = null) {
 
 function voltarMenu() {
   window.location.reload();
+}
+
+// Controle definitivo de Tela Cheia sem cortes no celular
+function alternarTelaCheiaNativa() {
+  const wrapper = document.getElementById("game-wrapper");
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    if (wrapper.requestFullscreen) {
+      wrapper.requestFullscreen();
+    } else if (wrapper.webkitRequestFullscreen) {
+      wrapper.webkitRequestFullscreen();
+    }
+  } else {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  }
+}
+
+function ajustarAlturaRealTelaCheia() {
+  const wrapper = document.getElementById("game-wrapper");
+  const gameEl = document.getElementById("game");
+  if (!wrapper || !gameEl) return;
+
+  const emTelaCheia =
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.querySelector(".ejs_big_parent");
+
+  if (emTelaCheia) {
+    const alturaReal = window.visualViewport
+      ? window.visualViewport.height
+      : window.innerHeight;
+    const larguraReal = window.visualViewport
+      ? window.visualViewport.width
+      : window.innerWidth;
+
+    wrapper.style.setProperty("height", alturaReal + "px", "important");
+    wrapper.style.setProperty("width", larguraReal + "px", "important");
+    gameEl.style.setProperty("height", alturaReal + "px", "important");
+    gameEl.style.setProperty("width", larguraReal + "px", "important");
+
+    window.dispatchEvent(new Event("resize"));
+  } else {
+    wrapper.style.removeProperty("height");
+    wrapper.style.removeProperty("width");
+    gameEl.style.removeProperty("height");
+    gameEl.style.removeProperty("width");
+  }
+}
+
+document.addEventListener("fullscreenchange", () => setTimeout(ajustarAlturaRealTelaCheia, 100));
+document.addEventListener("webkitfullscreenchange", () => setTimeout(ajustarAlturaRealTelaCheia, 100));
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", ajustarAlturaRealTelaCheia);
 }
 
 // Modal de Sugestão de Jogos
