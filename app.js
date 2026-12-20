@@ -206,14 +206,14 @@ function iniciarEmulador(consoleItem, urlDoJogo = null, tituloJogo = null) {
   window.EJS_language = "pt-BR";
   window.EJS_startOnLoaded = true;
 
-  // Otimiza desempenho 3D (N64) e desativa filtros pesados por padrão no celular
+  // Otimiza desempenho 3D (N64) usando renderizador leve Rice e resolução nativa no celular
   window.EJS_defaultOptions = {
     "shader": "disabled",
     "save-state-location": "browser",
+    "mupen64plus-rdp-plugin": "rice",
     "mupen64plus-169screensize": "320x240",
     "mupen64plus-43screensize": "320x240",
-    "mupen64plus-BilinearMode": "3point",
-    "mupen64plus-EnableLOD": "True"
+    "mupen64plus-CountPerOp": "1"
   };
 
   if (urlDoJogo) {

@@ -406,24 +406,26 @@ body {
   text-transform: uppercase !important;
 }
 
-/* Corrige o corte na tela cheia em qualquer orientação (celular em pé ou deitado) */
-#game-wrapper:fullscreen,
-#game-wrapper:-webkit-full-screen,
+/* Corrige o corte na tela cheia do EmulatorJS em qualquer celular */
+.ejs_parent:fullscreen,
+.ejs_parent:-webkit-full-screen,
 #game:fullscreen,
-#game:-webkit-full-screen {
+#game:-webkit-full-screen,
+#game-wrapper:fullscreen,
+#game-wrapper:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
   width: 100vw !important;
   height: 100dvh !important;
   max-height: 100dvh !important;
-  padding: 0 !important;
-  margin: 0 !important;
+  overflow: hidden !important;
 }
 
-#game-wrapper:fullscreen canvas,
-#game-wrapper:-webkit-full-screen canvas,
-#game:fullscreen canvas,
-#game:-webkit-full-screen canvas {
+.ejs_parent canvas,
+#game canvas {
+  width: 100% !important;
+  height: 100% !important;
   max-height: 100dvh !important;
-  max-width: 100vw !important;
   object-fit: contain !important;
 }
 
