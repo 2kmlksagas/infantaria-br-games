@@ -206,10 +206,14 @@ function iniciarEmulador(consoleItem, urlDoJogo = null, tituloJogo = null) {
   window.EJS_language = "pt-BR";
   window.EJS_startOnLoaded = true;
 
-  // Desativa filtros pesados por padrão para melhorar o FPS em celulares mais simples
+  // Otimiza desempenho 3D (N64) e desativa filtros pesados por padrão no celular
   window.EJS_defaultOptions = {
     "shader": "disabled",
-    "save-state-location": "browser"
+    "save-state-location": "browser",
+    "mupen64plus-169screensize": "320x240",
+    "mupen64plus-43screensize": "320x240",
+    "mupen64plus-BilinearMode": "3point",
+    "mupen64plus-EnableLOD": "True"
   };
 
   if (urlDoJogo) {
